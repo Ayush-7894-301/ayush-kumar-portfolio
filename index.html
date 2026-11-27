@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayush Kumar — Full-Stack & Distributed Systems Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050811',
+            panel: '#0b1120',
+            surface: '#11192c',
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 grid-bg">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-obsidian/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-full overflow-hidden border border-cyan-400/50 bg-slate-900 shrink-0 group-hover:border-cyan-300 transition shadow-sm">
+          <img src="assets/ayush-avatar.jpg" alt="Ayush Kumar" class="w-full h-full object-cover object-top scale-110 max-w-full" />
+        </div>
+        <div class="leading-tight">
+          <span class="font-semibold text-sm text-slate-100 tracking-tight block">Ayush Kumar</span>
+          <span class="font-mono text-[10px] text-slate-400 uppercase tracking-widest block">SYS://PORTFOLIO</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm text-slate-300">
+        <a href="#projects" class="px-3 py-1.5 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Systems & Labs</a>
+        <a href="#skills" class="px-3 py-1.5 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Tech Matrix</a>
+        <a href="#credentials" class="px-3 py-1.5 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Credentials</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Theme Accent Switcher -->
+        <div class="hidden sm:flex items-center gap-1 bg-slate-900/90 border border-slate-800 rounded-lg p-1" role="group" aria-label="Accent color theme">
+          <button type="button" data-set-theme="cyan" title="Cyan Telemetry" class="theme-btn w-5 h-5 rounded-md bg-cyan-400 ring-2 ring-white/80 transition"></button>
+          <button type="button" data-set-theme="emerald" title="Emerald Matrix" class="theme-btn w-5 h-5 rounded-md bg-emerald-400 opacity-50 hover:opacity-100 transition"></button>
+          <button type="button" data-set-theme="violet" title="Violet Synth" class="theme-btn w-5 h-5 rounded-md bg-purple-400 opacity-50 hover:opacity-100 transition"></button>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-obsidian/95 px-4 py-3 space-y-1">
+      <a href="#projects" class="mobile-link block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800">Systems & Labs</a>
+      <a href="#skills" class="mobile-link block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800">Tech Matrix</a>
+      <a href="#credentials" class="mobile-link block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800">Credentials</a>
+      <a href="#contact" class="mobile-link block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800">Contact</a>
+      <div class="flex items-center gap-2 px-3 pt-2 border-t border-slate-800/80">
+        <span class="text-xs font-mono text-slate-400">ACCENT:</span>
+        <button type="button" data-set-theme="cyan" class="theme-btn w-5 h-5 rounded-md bg-cyan-400"></button>
+        <button type="button" data-set-theme="emerald" class="theme-btn w-5 h-5 rounded-md bg-emerald-400"></button>
+        <button type="button" data-set-theme="violet" class="theme-btn w-5 h-5 rounded-md bg-purple-400"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION WITH LIVE DISTRIBUTED MESH CANVAS -->
+    <section class="relative overflow-hidden border-b border-slate-800/80">
+      <canvas id="mesh-canvas" class="absolute inset-0 w-full h-full pointer-events-auto"></canvas>
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/30 via-obsidian/55 to-obsidian pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <!-- Mesh Controls HUD -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-mono text-slate-300">
+            <span class="relative flex h-2 w-2 pulse-dot">
+              <span class="relative inline-flex rounded-full h-2 w-2 accent-bg"></span>
+            </span>
+            <span>B.TECH CSE '28 &bull; GALGOTIAS UNIVERSITY</span>
+          </div>
+
+          <div class="flex items-center gap-2 font-mono text-[11px]">
+            <span id="mesh-hud" class="hidden sm:inline-block px-2.5 py-1 rounded-md bg-slate-900/80 border border-slate-800 text-slate-400">
+              NODES: 42 &bull; PACKETS: 0
+            </span>
+            <button id="burst-btn" type="button" class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700 hover:border-cyan-400/60 text-slate-200 transition flex items-center gap-1.5">
+              <i data-lucide="zap" class="w-3.5 h-3.5 accent-text"></i>
+              <span>Packet Burst</span>
+            </button>
+            <button id="mesh-toggle-btn" type="button" class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700 hover:border-slate-500 text-slate-300 transition">
+              Pause Mesh
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Hero Identity -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <p class="font-mono text-xs sm:text-sm accent-text tracking-widest uppercase mb-2">
+                &gt; INITIALIZING_ENGINEER_PROFILE
+              </p>
+              <h1 id="scramble-name" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-none">
+                Ayush Kumar
+              </h1>
+              <div class="mt-3 h-7 flex items-center font-mono text-sm sm:text-base text-slate-300">
+                <span class="accent-text mr-2">$</span>
+                <span id="typed-role">Full-Stack MERN Developer</span>
+                <span class="inline-block w-2 h-4 accent-bg ml-1 cursor-blink"></span>
+              </div>
+            </div>
+
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+              Third-year B.Tech Computer Science student building scalable web applications and fault-tolerant distributed systems with <span class="text-white font-medium">MERN Stack</span>, <span class="text-white font-medium">C++</span>, and <span class="text-white font-medium">JavaScript</span>. Focused on clean architecture, cryptographic storage pipelines, and fair marketplace engineering.
+            </p>
+
+            <!-- Action CTAs -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#projects" class="px-5 py-2.5 rounded-xl accent-bg text-slate-950 font-semibold text-sm hover:brightness-110 transition flex items-center gap-2 shadow-lg">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                <span>Launch Interactive Labs</span>
+              </a>
+              <a href="https://github.com/Ayush-7894-301" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-slate-500 text-slate-100 font-medium text-sm transition flex items-center gap-2">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/ayush-kumar-52b03a316" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-slate-500 text-slate-100 font-medium text-sm transition flex items-center gap-2">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                <span>LinkedIn</span>
+              </a>
+              <button type="button" data-copy="ayush3014.27@gmail.com" data-label="Email" class="copy-btn px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-slate-500 text-slate-200 font-medium text-sm transition flex items-center gap-2">
+                <i data-lucide="mail" class="w-4 h-4 accent-text"></i>
+                <span>Copy Email</span>
+              </button>
+            </div>
+
+            <!-- Live Key Metrics Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="glass-card rounded-xl p-3.5">
+                <div class="font-mono text-[11px] text-slate-400 uppercase">LeetCode DSA</div>
+                <div class="text-2xl font-bold text-white mt-0.5"><span class="count-up" data-target="200">200</span>+</div>
+                <div class="text-[11px] accent-text font-mono">Ayush@7440</div>
+              </div>
+              <div class="glass-card rounded-xl p-3.5">
+                <div class="font-mono text-[11px] text-slate-400 uppercase">Hackathons</div>
+                <div class="text-2xl font-bold text-white mt-0.5">2 / 3</div>
+                <div class="text-[11px] text-emerald-400 font-mono">Finalist</div>
+              </div>
+              <div class="glass-card rounded-xl p-3.5">
+                <div class="font-mono text-[11px] text-slate-400 uppercase">B.Tech CGPA</div>
+                <div class="text-2xl font-bold text-white mt-0.5">7.7<span class="text-sm text-slate-400">/10</span></div>
+                <div class="text-[11px] text-slate-400 font-mono">Expected 2028</div>
+              </div>
+              <div class="glass-card rounded-xl p-3.5">
+                <div class="font-mono text-[11px] text-slate-400 uppercase">Core Systems</div>
+                <div class="text-2xl font-bold text-white mt-0.5">2</div>
+                <div class="text-[11px] text-purple-400 font-mono">UFDS &amp; SahakarGig</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive CLI Terminal -->
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-2xl overflow-hidden accent-glow scanline">
+              <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/95 border-b border-slate-800">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <span class="font-mono text-[11px] text-slate-400">ayush@galgotias:~/portfolio</span>
+                <button id="cli-clear-btn" type="button" class="font-mono text-[10px] text-slate-400 hover:text-white transition">clear</button>
+              </div>
+
+              <div id="cli-output" class="p-4 h-64 overflow-y-auto font-mono text-xs leading-relaxed space-y-2 text-slate-300">
+                <div class="text-slate-400">Booting AyushOS v2.6 (MERN + Distributed Systems)...</div>
+                <div><span class="accent-text">➜</span> <span class="text-white">whoami</span></div>
+                <div class="pl-3 text-slate-300">
+                  Ayush Kumar — 3rd-Year B.Tech CSE @ Galgotias University, Greater Noida.<br />
+                  Stack: C++, JavaScript, React 18, Node.js, Express, MongoDB, S3 APIs.
+                </div>
+                <div class="text-slate-400">Type <span class="text-white">help</span> or click a command below to inspect modules.</div>
+              </div>
+
+              <!-- Quick Command Chips -->
+              <div class="px-3 py-2 bg-slate-900/70 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                <button type="button" data-cmd="projects" class="cli-chip px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 font-mono text-[11px] text-slate-200 transition">projects</button>
+                <button type="button" data-cmd="ufds" class="cli-chip px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 font-mono text-[11px] text-slate-200 transition">ufds</button>
+                <button type="button" data-cmd="sahakargig" class="cli-chip px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 font-mono text-[11px] text-slate-200 transition">sahakargig</button>
+                <button type="button" data-cmd="skills" class="cli-chip px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 font-mono text-[11px] text-slate-200 transition">skills</button>
+                <button type="button" data-cmd="contact" class="cli-chip px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 font-mono text-[11px] text-slate-200 transition">contact</button>
+              </div>
+
+              <!-- CLI Input -->
+              <form id="cli-form" class="flex items-center gap-2 px-4 py-2.5 bg-slate-950/90 border-t border-slate-800">
+                <span class="font-mono text-xs accent-text font-bold">➜</span>
+                <input
+                  id="cli-input"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Enter command (help, ufds, skills...)"
+                  class="w-full bg-transparent font-mono text-xs text-white placeholder-slate-500 focus:outline-none"
+                />
+                <button type="submit" class="font-mono text-[11px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Run</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SYSTEMS & PROJECT LABS -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-12">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs accent-text uppercase tracking-widest mb-1">// 01. LIVE_ARCHITECTURE_LABS</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Featured Engineering Systems</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-1">Interactive simulations of the exact architectures I designed and built.</p>
+        </div>
+        <div class="inline-flex bg-slate-900 border border-slate-800 rounded-xl p-1 self-start sm:self-auto">
+          <button type="button" data-project-tab="all" class="proj-tab px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-white transition">All Labs</button>
+          <button type="button" data-project-tab="ufds" class="proj-tab px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white transition">UFDS</button>
+          <button type="button" data-project-tab="sahakargig" class="proj-tab px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white transition">SahakarGig</button>
+        </div>
+      </div>
+
+      <!-- PROJECT 1: UNIFIED FILE DISTRIBUTION SYSTEM (UFDS) -->
+      <article id="card-ufds" class="reveal glass-card rounded-2xl overflow-hidden accent-glow">
+        <div class="p-6 sm:p-8 border-b border-slate-800/80">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">DISTRIBUTED STORAGE</span>
+                <span class="font-mono text-xs text-slate-400">November 2026 – Present</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Unified File Distribution System (UFDS)</h3>
+              <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl">
+                Eliminates single-cloud vendor lock-in and data loss risk by encrypting files with <span class="text-white font-medium">ChaCha20-Poly1305</span>, splitting them via <span class="text-white font-medium">4+1 erasure coding</span> across 5 S3-compatible cloud providers, and tracking shard metadata in MongoDB for reliable zero-loss recovery.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">MongoDB</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">Express.js</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">React</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">Node.js</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-cyan-300">S3 APIs</span>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <a href="https://storvex.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl accent-bg text-slate-950 font-mono font-semibold text-xs hover:brightness-110 transition shadow-md">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>View Live Project (StorVex)</span>
+            </a>
+            <span class="font-mono text-[11px] text-slate-400">storvex.onrender.com</span>
+          </div>
+        </div>
+
+        <!-- UFDS Interactive Simulator -->
+        <div class="p-5 sm:p-6 bg-slate-950/60 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-xs text-slate-400">FILE:</span>
+              <select id="ufds-file-select" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 font-mono text-xs text-slate-200 focus:outline-none focus:border-cyan-400">
+                <option value="dataset_v4.parquet|48 MB">dataset_v4.parquet (48 MB)</option>
+                <option value="medical_scan.dcm|124 MB">medical_scan.dcm (124 MB)</option>
+                <option value="ledger_backup.db|16 MB">ledger_backup.db (16 MB)</option>
+              </select>
+              <button id="ufds-distribute-btn" type="button" class="px-3.5 py-1.5 rounded-lg accent-bg text-slate-950 font-mono font-semibold text-xs hover:brightness-110 transition flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <span>Encrypt &amp; Split (4+1)</span>
+              </button>
+              <button id="ufds-recover-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-mono text-xs transition flex items-center gap-1.5">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 accent-text"></i>
+                <span>Recover &amp; Decrypt</span>
+              </button>
+            </div>
+            <div id="ufds-status" class="font-mono text-xs px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-emerald-400">
+              READY &bull; 5/5 S3 NODES ONLINE
+            </div>
+          </div>
+
+          <!-- Interactive Canvas -->
+          <div class="relative rounded-xl border border-slate-800 bg-obsidian overflow-hidden">
+            <canvas id="ufds-canvas" class="w-full h-72 sm:h-80 block cursor-pointer"></canvas>
+            <div class="absolute bottom-2.5 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <span class="font-mono text-[11px] bg-slate-950/85 px-2.5 py-1 rounded border border-slate-800 text-slate-300">
+                TIP: Click any S3 Cloud Node on the right to simulate an outage!
+              </span>
+              <span id="ufds-crypto-tag" class="font-mono text-[11px] bg-slate-950/85 px-2.5 py-1 rounded border border-slate-800 accent-text">
+                CIPHER: ChaCha20-Poly1305 &bull; TAG: IDLE
+              </span>
+            </div>
+          </div>
+
+          <!-- S3 Node Quick Toggle Strip (Accessible & Mobile-Friendly) -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="ufds-node-buttons">
+            <button type="button" data-node="0" class="ufds-node-btn px-2.5 py-2 rounded-lg bg-slate-900 border border-emerald-500/40 text-left transition">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-semibold text-white">S3-Node-A</span>
+                <span class="node-dot w-2 h-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="font-mono text-[10px] text-slate-400 mt-0.5">Shard D1 &bull; Online</div>
+            </button>
+            <button type="button" data-node="1" class="ufds-node-btn px-2.5 py-2 rounded-lg bg-slate-900 border border-emerald-500/40 text-left transition">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-semibold text-white">S3-Node-B</span>
+                <span class="node-dot w-2 h-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="font-mono text-[10px] text-slate-400 mt-0.5">Shard D2 &bull; Online</div>
+            </button>
+            <button type="button" data-node="2" class="ufds-node-btn px-2.5 py-2 rounded-lg bg-slate-900 border border-emerald-500/40 text-left transition">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-semibold text-white">S3-Node-C</span>
+                <span class="node-dot w-2 h-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="font-mono text-[10px] text-slate-400 mt-0.5">Shard D3 &bull; Online</div>
+            </button>
+            <button type="button" data-node="3" class="ufds-node-btn px-2.5 py-2 rounded-lg bg-slate-900 border border-emerald-500/40 text-left transition">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-semibold text-white">S3-Node-D</span>
+                <span class="node-dot w-2 h-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="font-mono text-[10px] text-slate-400 mt-0.5">Shard D4 &bull; Online</div>
+            </button>
+            <button type="button" data-node="4" class="ufds-node-btn col-span-2 sm:col-span-1 px-2.5 py-2 rounded-lg bg-slate-900 border border-purple-500/40 text-left transition">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-semibold text-purple-300">S3-Node-E</span>
+                <span class="node-dot w-2 h-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="font-mono text-[10px] text-slate-400 mt-0.5">Parity P1 &bull; Online</div>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: SAHAKARGIG -->
+      <article id="card-sahakargig" class="reveal glass-card rounded-2xl overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-800/80">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">COOPERATIVE MARKETPLACE</span>
+                <span class="font-mono text-xs text-slate-400">August 2026 – Present</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">SahakarGig – Cooperative Gig Services Platform</h3>
+              <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl">
+                Countering steep commissions and booking monopolies by top-rated profiles with a worker-first cooperative marketplace: <span class="text-white font-medium">four dedicated role portals</span>, <span class="text-white font-medium">proximity-based fair job rotation</span>, <span class="text-white font-medium">OTP security with voice alerts</span>, and direct payouts returning <span class="text-emerald-400 font-semibold">88% to workers</span> while keeping overhead at <span class="text-cyan-300 font-semibold">5%</span>.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">React 18</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">Node.js</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">MongoDB</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-emerald-300">Vercel</span>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <a href="https://sahakar-gig-platform.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-mono font-semibold text-xs hover:brightness-110 transition shadow-md">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>View Live Project (SahakarGig)</span>
+            </a>
+            <span class="font-mono text-[11px] text-slate-400">sahakar-gig-platform.vercel.app</span>
+          </div>
+        </div>
+
+        <!-- SahakarGig Interactive Dispatch & Payout Simulator -->
+        <div class="p-5 sm:p-6 bg-slate-950/60 grid lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left: Fair Rotation Radar Canvas -->
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-mono text-xs text-slate-300 flex items-center gap-2">
+                <i data-lucide="radar" class="w-4 h-4 text-emerald-400"></i>
+                <span>PROXIMITY FAIR-ROTATION DISPATCH</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="gig-dispatch-btn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-mono font-semibold text-xs hover:brightness-110 transition flex items-center gap-1.5">
+                  <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+                  <span>Dispatch New Job</span>
+                </button>
+                <button id="gig-mode-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 font-mono text-xs hover:bg-slate-700 transition">
+                  Mode: Fair Rotation
+                </button>
+              </div>
+            </div>
+
+            <div class="relative rounded-xl border border-slate-800 bg-obsidian overflow-hidden flex-1 min-h-[260px]">
+              <canvas id="gig-canvas" class="w-full h-64 sm:h-72 block"></canvas>
+              <div id="gig-otp-banner" class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-slate-900/90 border border-emerald-500/40 font-mono text-[11px] text-emerald-300">
+                OTP: READY &bull; VOICE ALERT: ARMED
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Direct Payout Split & 4 Role Portals -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+            <!-- Payout Calculator -->
+            <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-slate-300 uppercase">Direct Payout Split</span>
+                <span id="gig-job-val" class="font-mono text-sm font-bold text-white">₹1,000</span>
+              </div>
+              <input id="gig-amount-slider" type="range" min="300" max="5000" step="100" value="1000" class="w-full accent-emerald-400 cursor-pointer" />
+
+              <div class="space-y-2 text-xs font-mono">
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-emerald-300">Worker Direct Payout (88%)</span>
+                    <span id="gig-worker-pay" class="text-white font-semibold">₹880</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full bg-emerald-400 rounded-full" style="width: 88%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-cyan-300">Platform Overhead (5%)</span>
+                    <span id="gig-overhead-pay" class="text-white font-semibold">₹50</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full bg-cyan-400 rounded-full" style="width: 5%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-purple-300">Co-op Welfare / Reserve (7%)</span>
+                    <span id="gig-reserve-pay" class="text-white font-semibold">₹70</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full bg-purple-400 rounded-full" style="width: 7%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Dedicated Role Portals -->
+            <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+              <div class="font-mono text-xs text-slate-400 uppercase mb-2.5">4 Dedicated Role Portals</div>
+              <div class="grid grid-cols-2 gap-1.5 mb-3">
+                <button type="button" data-portal="worker" class="portal-btn px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/50 text-emerald-200 font-mono text-[11px] transition">1. Worker</button>
+                <button type="button" data-portal="customer" class="portal-btn px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 font-mono text-[11px] hover:text-white transition">2. Customer</button>
+                <button type="button" data-portal="coop" class="portal-btn px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 font-mono text-[11px] hover:text-white transition">3. Co-op Admin</button>
+                <button type="button" data-portal="dispatch" class="portal-btn px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 font-mono text-[11px] hover:text-white transition">4. Verification</button>
+              </div>
+              <p id="portal-desc" class="text-xs text-slate-300 leading-relaxed">
+                <strong class="text-white">Worker Portal:</strong> Receives fair proximity-rotated job offers, voice-alert OTP handshakes, and instant 88% direct payout tracking.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SKILLS MATRIX + LIVE ALGORITHM VISUALIZER -->
+    <section id="skills" class="border-y border-slate-800/80 bg-slate-950/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-xs accent-text uppercase tracking-widest mb-1">// 02. TECHNICAL_CAPABILITIES</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Stack &amp; Algorithm Telemetry</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="skill-filters">
+            <button type="button" data-skill-cat="all" class="skill-filter px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-white border border-slate-700 transition">All</button>
+            <button type="button" data-skill-cat="languages" class="skill-filter px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white transition">Languages</button>
+            <button type="button" data-skill-cat="web" class="skill-filter px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white transition">Frontend &amp; MERN</button>
+            <button type="button" data-skill-cat="core" class="skill-filter px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white transition">CS Core</button>
+            <button type="button" data-skill-cat="soft" class="skill-filter px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white transition">Soft Skills</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Skills Cards -->
+          <div id="skills-grid" class="lg:col-span-7 grid sm:grid-cols-2 gap-3.5 content-start">
+            <!-- Populated by JS from resume data -->
+          </div>
+
+          <!-- Live DSA Sorting Visualizer (Showcasing C++ & 200+ LeetCode) -->
+          <div class="lg:col-span-5 reveal glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-xs accent-text uppercase flex items-center gap-1.5">
+                  <i data-lucide="binary" class="w-4 h-4"></i>
+                  <span>DSA Live Engine</span>
+                </span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">200+ LeetCode</span>
+              </div>
+              <p class="text-xs text-slate-400">Interactive C++ / JS algorithm visualizer demonstrating core sorting &amp; array mechanics.</p>
+            </div>
+
+            <div class="rounded-xl bg-obsidian border border-slate-800 p-3">
+              <div id="sort-bars" class="h-44 flex items-end gap-1"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <select id="sort-algo" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 font-mono text-xs text-slate-200 focus:outline-none">
+                  <option value="quick">QuickSort O(n log n)</option>
+                  <option value="merge">MergeSort O(n log n)</option>
+                  <option value="bubble">BubbleSort O(n²)</option>
+                </select>
+                <button id="sort-run-btn" type="button" class="px-3 py-1.5 rounded-lg accent-bg text-slate-950 font-mono font-semibold text-xs hover:brightness-110 transition">Run</button>
+                <button id="sort-shuffle-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs transition">Shuffle</button>
+              </div>
+              <span id="sort-ops" class="font-mono text-[11px] text-slate-400">OPS: 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS: EDUCATION, CERTIFICATES, ACHIEVEMENTS -->
+    <section id="credentials" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <div class="reveal mb-8">
+        <p class="font-mono text-xs accent-text uppercase tracking-widest mb-1">// 03. CREDENTIALS_AND_TRACK_RECORD</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Education, Certifications &amp; Milestones</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <!-- Education -->
+        <div class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mb-4">
+              <i data-lucide="graduation-cap" class="w-5 h-5 accent-text"></i>
+            </div>
+            <span class="font-mono text-[11px] text-slate-400 uppercase">Education</span>
+            <h3 class="text-lg font-bold text-white mt-1">Galgotias University</h3>
+            <p class="text-sm text-slate-300 mt-1">B.Tech in Computer Science and Engineering</p>
+            <p class="text-xs font-mono text-slate-400 mt-1">Greater Noida &bull; Expected 2028</p>
+          </div>
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between font-mono text-xs">
+            <span class="text-slate-400">CURRENT CGPA</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-white font-semibold">7.7 / 10</span>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mb-4">
+              <i data-lucide="trophy" class="w-5 h-5 text-emerald-400"></i>
+            </div>
+            <span class="font-mono text-[11px] text-slate-400 uppercase">Achievements</span>
+            <h3 class="text-lg font-bold text-white mt-1">Hackathon Finalist &amp; DSA</h3>
+            <ul class="mt-3 space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                <span>Participated in <strong class="text-white">3 hackathons</strong>; reached the <strong class="text-white">final round in 2</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                <span>Solved <strong class="text-white">200+ Data Structures &amp; Algorithms</strong> problems on LeetCode (<span class="font-mono text-xs text-emerald-300">Ayush@7440</span>).</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between font-mono text-xs">
+            <span class="text-slate-400">FINALIST RATE</span>
+            <span class="text-emerald-400 font-semibold">66.7% (2 of 3)</span>
+          </div>
+        </div>
+
+        <!-- Certificates -->
+        <div class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center mb-4">
+              <i data-lucide="award" class="w-5 h-5 text-purple-400"></i>
+            </div>
+            <span class="font-mono text-[11px] text-slate-400 uppercase">Certificates</span>
+            <h3 class="text-lg font-bold text-white mt-1">Verified Credentials</h3>
+            <div class="mt-3 space-y-3">
+              <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-purple-400/50 transition group">
+                <button type="button" data-cert-key="java" class="cert-open-btn w-full text-left block focus:outline-none">
+                  <div class="relative rounded-lg overflow-hidden border border-slate-700/80 bg-white mb-2.5 aspect-[16/10]">
+                    <img src="assets/cert-java.jpg" alt="GUVI Java for Beginners Certificate for Ayush Kumar" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300 max-w-full h-auto" />
+                    <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700 font-mono text-[10px] text-white">Inspect</span>
+                  </div>
+                  <div class="text-sm font-semibold text-white">Java for Beginners</div>
+                  <div class="font-mono text-[11px] text-purple-300 mt-0.5">GUVI &bull; May 17, 2025</div>
+                </button>
+                <div class="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between font-mono text-[10px]">
+                  <span class="text-slate-400 truncate">ID: e1474V796WQ7737Af7</span>
+                  <a href="https://www.guvi.in/certificate?id=e1474V796WQ7737Af7" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline shrink-0 ml-2">Verify &nearr;</a>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-purple-400/50 transition group">
+                <button type="button" data-cert-key="oop" class="cert-open-btn w-full text-left block focus:outline-none">
+                  <div class="relative rounded-lg overflow-hidden border border-slate-700/80 bg-white mb-2.5 aspect-[16/10]">
+                    <img src="assets/cert-oop.jpg" alt="GUVI Object-Oriented Programming Certificate for Ayush Kumar" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300 max-w-full h-auto" />
+                    <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700 font-mono text-[10px] text-white">Inspect</span>
+                  </div>
+                  <div class="text-sm font-semibold text-white">Object-Oriented Programming</div>
+                  <div class="font-mono text-[11px] text-purple-300 mt-0.5">GUVI &bull; May 17, 2025</div>
+                </button>
+                <div class="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between font-mono text-[10px]">
+                  <span class="text-slate-400 truncate">ID: POI294Q1267247447v</span>
+                  <a href="https://www.guvi.in/certificate?id=POI294Q1267247447v" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline shrink-0 ml-2">Verify &nearr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between font-mono text-xs">
+            <span class="text-slate-400">ISSUER</span>
+            <span class="text-purple-300 font-semibold">GUVI (2x)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & DIRECT HANDSHAKE -->
+    <section id="contact" class="border-t border-slate-800/80 bg-slate-950/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+        <div class="reveal glass-card rounded-2xl p-6 sm:p-10 accent-glow">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <p class="font-mono text-xs accent-text uppercase tracking-widest">// 04. OPEN_CHANNEL</p>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white">Let’s build something resilient.</h2>
+              <p class="text-slate-300 text-sm sm:text-base max-w-xl">
+                Open to software engineering internships, full-stack MERN roles, and distributed systems collaborations. Click any channel below to connect or copy directly.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 grid sm:grid-cols-2 gap-3">
+              <button type="button" data-copy="ayush3014.27@gmail.com" data-label="Email" class="copy-btn p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-400/50 text-left transition group">
+                <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                  <span>EMAIL</span>
+                  <i data-lucide="copy" class="w-3.5 h-3.5 group-hover:text-white"></i>
+                </div>
+                <div class="text-xs sm:text-sm font-medium text-white mt-1 truncate">ayush3014.27@gmail.com</div>
+              </button>
+
+              <button type="button" data-copy="+91-9076874778" data-label="Phone" class="copy-btn p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-400/50 text-left transition group">
+                <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                  <span>PHONE</span>
+                  <i data-lucide="copy" class="w-3.5 h-3.5 group-hover:text-white"></i>
+                </div>
+                <div class="text-xs sm:text-sm font-medium text-white mt-1">+91-9076874778</div>
+              </button>
+
+              <a href="https://github.com/Ayush-7894-301" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-400/50 text-left transition group">
+                <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                  <span>GITHUB</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5 group-hover:text-white"></i>
+                </div>
+                <div class="text-xs sm:text-sm font-medium text-white mt-1 truncate">Ayush-7894-301</div>
+              </a>
+
+              <a href="https://www.linkedin.com/in/ayush-kumar-52b03a316" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-400/50 text-left transition group">
+                <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                  <span>LINKEDIN</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5 group-hover:text-white"></i>
+                </div>
+                <div class="text-xs sm:text-sm font-medium text-white mt-1 truncate">ayush-kumar-52b03a316</div>
+              </a>
+
+              <button type="button" data-copy="Ayush@7440" data-label="LeetCode Handle" class="copy-btn sm:col-span-2 p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-emerald-400/50 text-left transition group">
+                <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                  <span>LEETCODE (200+ DSA SOLVED)</span>
+                  <i data-lucide="copy" class="w-3.5 h-3.5 group-hover:text-white"></i>
+                </div>
+                <div class="text-xs sm:text-sm font-medium text-emerald-300 mt-1">Ayush@7440</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-6 text-center font-mono text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>&copy; 2026 Ayush Kumar &bull; Greater Noida, India</span>
+      <span>Engineered with HTML5 Canvas &amp; Telemetry UI</span>
+    </div>
+  </footer>
+
+  <!-- Certificate Lightbox Modal -->
+  <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
+    <div class="glass-card rounded-2xl max-w-3xl w-full overflow-hidden border border-slate-700 shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 bg-slate-900/95 border-b border-slate-800 gap-3">
+        <div class="min-w-0">
+          <h3 id="cert-modal-title" class="text-sm sm:text-base font-bold text-white truncate">Certificate</h3>
+          <p id="cert-modal-meta" class="font-mono text-[11px] text-slate-400 truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="cert-modal-verify" href="https://www.guvi.in" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-cyan-300 transition">Verify on GUVI &nearr;</a>
+          <button id="cert-modal-close" type="button" aria-label="Close certificate preview" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-3 sm:p-4 bg-obsidian flex items-center justify-center">
+        <img id="cert-modal-img" src="" alt="Certificate full preview" class="max-w-full max-h-[75vh] h-auto rounded-lg border border-slate-800 bg-white" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/40 shadow-2xl font-mono text-xs text-white flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 accent-text"></i>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

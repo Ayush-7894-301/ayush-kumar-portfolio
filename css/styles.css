@@ -1,0 +1,91 @@
+:root {
+      --accent: #22d3ee;
+      --accent-rgb: 34, 211, 238;
+      --accent-2: #a855f7;
+      --accent-2-rgb: 168, 85, 247;
+    }
+    [data-theme="emerald"] {
+      --accent: #10b981;
+      --accent-rgb: 16, 185, 129;
+      --accent-2: #22d3ee;
+      --accent-2-rgb: 34, 211, 238;
+    }
+    [data-theme="violet"] {
+      --accent: #a855f7;
+      --accent-rgb: 168, 85, 247;
+      --accent-2: #f43f5e;
+      --accent-2-rgb: 244, 63, 94;
+    }
+
+    html, body {
+      background-color: #050811;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .accent-text { color: var(--accent); }
+    .accent-bg { background-color: var(--accent); }
+    .accent-border { border-color: rgba(var(--accent-rgb), 0.35); }
+    .accent-glow {
+      box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.16), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.82) 0%, rgba(9, 14, 28, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .glass-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.38);
+    }
+
+    .scanline {
+      background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(var(--accent-rgb), 0.03) 50%
+      );
+      background-size: 100% 4px;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+    .cursor-blink { animation: blink 1s infinite; }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--accent);
+      animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #050811; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
