@@ -93,27 +93,37 @@
       // =========================================================
       const nameEl = document.getElementById('scramble-name');
       const finalName = 'Ayush Kumar';
-      const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*';
-      let scrambleFrame = 0;
-      const scrambleInterval = setInterval(() => {
-        let out = '';
-        for (let i = 0; i < finalName.length; i++) {
-          if (finalName[i] === ' ') { out += ' '; continue; }
-          if (i < scrambleFrame / 2) out += finalName[i];
-          else out += glyphs[Math.floor(Math.random() * glyphs.length)];
-        }
-        nameEl.textContent = out;
-        scrambleFrame++;
-        if (scrambleFrame > finalName.length * 2 + 2) {
-          nameEl.textContent = finalName;
-          clearInterval(scrambleInterval);
-        }
-      }, 38);
+      function buildKineticName() {
+        nameEl.innerHTML = '';
+        Array.from(finalName).forEach((ch, i) => {
+          const span = document.createElement('span');
+          if (ch === ' ') {
+            span.innerHTML = '&nbsp;';
+            span.className = 'inline-block w-3 sm:w-4';
+          } else {
+            span.textContent = ch;
+            span.className = 'hero-letter';
+            span.style.animationDelay = (i * 55) + 'ms, ' + (i * -180) + 'ms';
+          }
+          nameEl.appendChild(span);
+        });
+      }
+      function triggerNameScan() {
+        nameEl.classList.remove('scanning');
+        void nameEl.offsetWidth;
+        nameEl.classList.add('scanning');
+      }
+      buildKineticName();
+      setTimeout(triggerNameScan, 780);
+      nameEl.addEventListener('click', () => {
+        buildKineticName();
+        setTimeout(triggerNameScan, 450);
+      });
 
       const roles = [
         'Full-Stack MERN Developer',
         'Distributed Systems Builder (UFDS)',
-        'C++ & 200+ LeetCode DSA Solver',
+        'C++ & 250+ DSA Problem Solver',
         '2x Hackathon Finalist'
       ];
       const typedEl = document.getElementById('typed-role');
@@ -294,13 +304,13 @@
       const cliInput = document.getElementById('cli-input');
       const cliResponses = {
         help: 'Commands: <span class="text-white">whoami</span>, <span class="text-white">projects</span>, <span class="text-white">ufds</span>, <span class="text-white">sahakargig</span>, <span class="text-white">skills</span>, <span class="text-white">education</span>, <span class="text-white">contact</span>, <span class="text-white">clear</span>',
-        whoami: 'Ayush Kumar — 3rd-Year B.Tech CSE @ Galgotias University (CGPA 7.7/10, Expected 2028). 2x Hackathon Finalist &amp; 200+ LeetCode DSA solver.',
+        whoami: 'Ayush Kumar — 3rd-Year B.Tech CSE @ Galgotias University (CGPA 7.7/10, Expected 2028). 2x Hackathon Finalist &amp; 250+ DSA questions solved across platforms.',
         projects: '1) <span class="text-cyan-300">UFDS</span> (Nov 2026–Present): Multi-cloud ChaCha20-Poly1305 + 4+1 erasure coding.<br/>2) <span class="text-emerald-300">SahakarGig</span> (Aug 2026–Present): Worker-first cooperative gig marketplace (88% payout).',
         ufds: '<span class="text-cyan-300">Unified File Distribution System</span>: Encrypts files with ChaCha20-Poly1305, splits into 4 data + 1 parity shards across S3-compatible providers, tracks metadata in MongoDB. Live: <a href="https://storvex.onrender.com/" target="_blank" rel="noopener noreferrer" class="underline text-cyan-300">storvex.onrender.com</a>',
         sahakargig: '<span class="text-emerald-300">SahakarGig</span>: 4 role portals, proximity fair job rotation, OTP + voice alerts, 88% worker payout, 5% overhead. Live: <a href="https://sahakar-gig-platform.vercel.app/" target="_blank" rel="noopener noreferrer" class="underline text-emerald-300">sahakar-gig-platform.vercel.app</a>',
-        skills: 'Languages: C++, JavaScript | Frontend: HTML, CSS, React 18 | Backend/Cloud: Node.js, Express, MongoDB, S3 APIs, Vercel | Core: DSA, OOPs, Basic DBMS.',
+        skills: 'Languages: C++, JavaScript | Frontend: HTML, CSS, React 18 | Stack: MERN (MongoDB, Express.js, React, Node.js) | Core: DSA, OOPs, Basic DBMS.',
         education: 'Galgotias University, Greater Noida — B.Tech CSE (Expected 2028) &bull; CGPA: 7.7/10. Certificates: Java for Beginners &amp; OOP (GUVI).',
-        contact: 'Email: ayush3014.27@gmail.com | Phone: +91-9076874778 | GitHub: Ayush-7894-301 | LinkedIn: ayush-kumar-52b03a316 | LeetCode: Ayush@7440'
+        contact: 'Email: ayush3014.27@gmail.com | Phone: +91-9076874778 | GitHub: Ayush-7894-301 | LinkedIn: ayush-kumar-52b03a316 | Codolio: <a href="https://codolio.com/profile/Ayush@7440" target="_blank" rel="noopener noreferrer" class="underline text-emerald-300">Ayush@7440</a>'
       };
 
       function runCliCommand(raw) {
@@ -801,11 +811,10 @@
       // 7. SKILLS MATRIX (GROUNDED IN RESUME)
       // =========================================================
       const skillsData = [
-        { name: 'C++', cat: 'languages', tag: 'Core Language', detail: '200+ DSA problems solved on LeetCode; OOPs & algorithmic optimization.' },
+        { name: 'C++', cat: 'languages', tag: 'Core Language', detail: '250+ DSA questions solved across different platforms; OOPs & algorithmic optimization.' },
         { name: 'JavaScript (ES6+)', cat: 'languages', tag: 'Core Language', detail: 'Async pipelines, React 18 UI state, and Node.js backend services.' },
         { name: 'MERN Stack', cat: 'web', tag: 'Full-Stack', detail: 'MongoDB, Express.js, React 18, Node.js powering UFDS & SahakarGig.' },
         { name: 'HTML5 & CSS3', cat: 'web', tag: 'Frontend', detail: 'Responsive layouts, accessible UI architecture, and modern styling.' },
-        { name: 'S3 APIs & Vercel', cat: 'web', tag: 'Cloud & Deploy', detail: 'Multi-cloud S3-compatible object storage integration & Vercel deployments.' },
         { name: 'Data Structures & Algorithms', cat: 'core', tag: 'CS Fundamentals', detail: 'Graphs, trees, DP, sorting, and complexity analysis.' },
         { name: 'OOPs & Basic DBMS', cat: 'core', tag: 'CS Fundamentals', detail: 'Object-oriented design (GUVI certified) and schema/metadata modeling.' },
         { name: 'Problem Solving & Teamwork', cat: 'soft', tag: 'Collaboration', detail: '2x Hackathon Finalist delivering end-to-end prototypes under pressure.' }

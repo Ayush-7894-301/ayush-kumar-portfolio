@@ -84,6 +84,73 @@
       transform: translateY(0);
     }
 
+    /* Kinetic Hero Name Animation */
+    @keyframes letter-rise {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.92);
+        filter: blur(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+    @keyframes holo-sweep {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
+    }
+    @keyframes scan-flash {
+      0% { transform: translateX(-120%) skewX(-22deg); opacity: 0; }
+      20% { opacity: 0.9; }
+      100% { transform: translateX(220%) skewX(-22deg); opacity: 0; }
+    }
+    .hero-name-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-wrap: wrap;
+      cursor: pointer;
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+    .hero-name-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 38%;
+      background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.55), transparent);
+      transform: translateX(-140%) skewX(-22deg);
+      pointer-events: none;
+    }
+    .hero-name-wrap.scanning::after {
+      animation: scan-flash 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-letter {
+      display: inline-block;
+      background-image: linear-gradient(
+        105deg,
+        #ffffff 10%,
+        var(--accent) 42%,
+        #f8fafc 54%,
+        var(--accent-2) 76%,
+        #ffffff 95%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      animation:
+        letter-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        holo-sweep 5.5s linear infinite;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+    }
+    .hero-letter:hover {
+      transform: translateY(-6px) scale(1.08);
+      filter: drop-shadow(0 0 14px rgba(var(--accent-rgb), 0.85));
+    }
+
     /* Custom subtle scrollbars */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #050811; }
